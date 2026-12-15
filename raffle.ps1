@@ -1,6 +1,6 @@
 # Script Gerado Automaticamente pelo XMRForce (GTL-AI)
-# Sorteio #8 - Total de PCs configurado: 2
-# Ganhadores: 2
+# Sorteio #9 - Total de PCs configurado: 2
+# Ganhadores: 1
 
 # =============================================
 # Este script requer -Creds (PSCredential) do wrapper
@@ -37,8 +37,7 @@ if ($totalSessions -eq 0) {
 # Carteiras sorteadas (GTL-AI)
 # =============================================
 $wallets = @(
-  "5A5pn6cFAyfUbjaxpGC8GY4eRn3h4ub6mTSLvwhvYnFo3nyn1GNdjbpEhoUQJeZRRH3dMm8eYLFAohMhHvBNDDaXBmgNHNA",
-  "531QPUwPfS184sLJxiqKibeHeT6WH6pXRerAnJpTPbj8VqvwysrKygDPtLsjy2uSqSJFubnMehSoDibEXQCHTrExSSHqgkL"
+  "47uKYMApFARJdiiGdF143X4WZ254DK5vWjdS2CVT6Y83eiXNEeY1W4yeGqwvHF9UCRUJzycFhtVuV5FgfTrwGaDoUR7hXHC"
 )
 
 # =============================================

